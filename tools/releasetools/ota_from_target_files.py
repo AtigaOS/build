@@ -1008,14 +1008,12 @@ else if get_stage("%(bcb_dev)s") == "3/3" then
     # Stage 3/3: Make changes.
     script.Comment("Stage 3/3")
 
-  is_plus = target_info.GetBuildProp("id.my.atigaos.version").endswith("_plus")
   android_version = target_info.GetBuildProp("ro.build.version.release")
   build_id = target_info.GetBuildProp("ro.build.id")
   build_date = target_info.GetBuildProp("id.my.atigaos.build_date")
   security_patch = target_info.GetBuildProp("ro.build.version.security_patch")
   device = target_info.GetBuildProp("id.my.atigaos.device")
-  script.PrintAtigaOSBanner(is_plus, android_version, build_id, build_date,
-                                  security_patch, device)
+  script.PrintAtigaOSBanner(android_version, build_id, build_date, security_patch, device)
 
   device_specific.FullOTA_InstallBegin()
 
