@@ -236,7 +236,7 @@ FIND_LEAVES_EXCLUDES := $(addprefix --prune=, $(SCAN_EXCLUDE_DIRS) .repo .git)
 -include vendor/extra/BoardConfigExtra.mk
 
 ifneq ($(CUSTOM_BUILD),)
-include vendor/aosp/config/BoardConfig.mk
+include vendor/aos/config/BoardConfig.mk
 endif
 
 # The build system exposes several variables for where to find the kernel
@@ -1179,10 +1179,10 @@ DEFAULT_DATA_OUT_MODULES := ltp $(ltp_packages) $(kselftest_modules)
 .KATI_READONLY := DEFAULT_DATA_OUT_MODULES
 
 ifneq ($(CUSTOM_BUILD),)
-ifneq ($(wildcard device/custom/sepolicy/common/sepolicy.mk),)
+ifneq ($(wildcard device/atiga/sepolicy/common/sepolicy.mk),)
 ## We need to be sure the global selinux policies are included
 ## last, to avoid accidental resetting by device configs
-$(eval include device/custom/sepolicy/common/sepolicy.mk)
+$(eval include device/atiga/sepolicy/common/sepolicy.mk)
 endif
 endif
 
